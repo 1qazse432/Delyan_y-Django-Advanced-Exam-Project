@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Delete maintenance ticket{% endblock %}
+{% block content %}
+<section class="confirm-card"><span class="confirm-icon">!</span><span class="eyebrow">PERMANENT ACTION</span><h1>Delete this maintenance ticket?</h1><p><b>{{ object.title }}</b> for {{ object.asset.name }} will be permanently removed.</p><form method="post">{% csrf_token %}<div class="form-actions"><button class="button button-danger" type="submit">Delete ticket</button><a class="button button-quiet" href="{% url 'operations:ticket_detail' object.pk %}">Cancel</a></div></form></section>
+{% endblock %}

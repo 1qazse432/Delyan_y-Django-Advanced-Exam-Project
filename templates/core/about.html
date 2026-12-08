@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}About VoltWise{% endblock %}
+{% block content %}
+<section class="page-hero"><span class="eyebrow">THE VOLTWISE PLATFORM</span><h1>Energy operations need<br><em>one clear picture.</em></h1><p>VoltWise connects electricity infrastructure, operational data, and maintenance workflows in a single secure application.</p></section>
+<div class="content-grid"><article class="content-card"><span class="feature-icon">⌂</span><h2>Asset governance</h2><p>Organize sites, equipment, tags, and team membership. Each site has an accountable owner and role-based collaborators.</p></article><article class="content-card"><span class="feature-icon">ϟ</span><h2>Monitoring intelligence</h2><p>Record consumption, voltage, current, and power factor. Automated checks identify readings that need operational attention.</p></article><article class="content-card"><span class="feature-icon">▤</span><h2>Operational traceability</h2><p>Link assets to maintenance tickets, tariffs, invoices, and an auditable sequence of user actions.</p></article></div>
+<section class="text-section"><h2>Security and accountability</h2><p>VoltWise uses authenticated workspaces, site-level access checks, CSRF protection, server-side form validation, and scoped API querysets. Operators and analysts are assigned separate Django permission groups through the administration site.</p><p>The public pages explain the platform. Operational records, customer data, and dashboards remain behind authentication.</p></section>
+{% endblock %}

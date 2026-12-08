@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Asset tags{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ASSET MANAGEMENT / CLASSIFICATION</span><h1>Asset tags</h1><p>Reusable labels for equipment classification and filtering.</p></div><a class="button" href="{% url 'assets:tag_add' %}">+ Create tag</a></div>
+<div class="tag-grid">{% for tag in tags %}<article class="tag-card"><span class="tag-swatch" style="background:{{ tag.color }}"></span><div><b>{{ tag.name }}</b><small>{{ tag.assets.count }} tagged asset{{ tag.assets.count|pluralize }}</small></div><code>{{ tag.color }}</code></article>{% empty %}<div class="empty-state"><h3>No tags created</h3><p>Create a reusable classification for your energy equipment.</p></div>{% endfor %}</div>
+{% endblock %}

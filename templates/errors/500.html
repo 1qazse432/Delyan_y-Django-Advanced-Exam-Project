@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Service interruption{% endblock %}
+{% block content %}<section class="error-page"><span>500</span><h1>We hit an internal power interruption.</h1><p>The system could not complete your request. Please try again later.</p><a class="button" href="{% url 'core:home' %}">Return to VoltWise</a></section>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% load energy_tags %}
+{% block title %}Energy tariffs{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">BILLING / RATE MANAGEMENT</span><h1>Energy tariffs</h1><p>Maintain effective-dated electricity unit rates by site.</p></div><a class="button" href="{% url 'billing:tariff_add' %}">+ Add tariff</a></div>
+<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Tariff</th><th>Site</th><th>Unit rate</th><th>Effective from</th><th>Effective until</th><th>Created by</th></tr></thead><tbody>{% for tariff in tariffs %}<tr><td><b>{{ tariff.name }}</b></td><td>{{ tariff.site.name }}</td><td><b>{{ tariff.rate_per_kwh|eur }}</b> / kWh</td><td>{{ tariff.effective_from|date:'d M Y' }}</td><td>{{ tariff.effective_until|date:'d M Y'|default:'Open-ended' }}</td><td>{{ tariff.created_by.get_short_name|default:tariff.created_by.username }}</td></tr>{% empty %}<tr><td colspan="6"><div class="empty-table"><b>No energy tariffs configured.</b><p>Add a rate for one of your sites.</p></div></td></tr>{% endfor %}</tbody></table></div>
+<div class="quick-links"><a href="{% url 'billing:invoice_list' %}">Invoices →</a></div>
+{% endblock %}

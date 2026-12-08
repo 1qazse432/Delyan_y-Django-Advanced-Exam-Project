@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Edit asset{% else %}Register asset{% endif %}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ASSET MANAGEMENT / EQUIPMENT</span><h1>{% if object %}Edit energy asset{% else %}Register an energy asset{% endif %}</h1><p>Record equipment details and connect it to the site inventory.</p></div><a class="button button-quiet" href="{% if object %}{% url 'assets:asset_detail' object.pk %}{% else %}{% url 'assets:site_detail' view.kwargs.site_slug %}{% endif %}">Cancel</a></div>
+<section class="form-card narrow-card"><form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' with form=form %}<div class="form-actions"><button class="button" type="submit">{% if object %}Save asset{% else %}Register asset{% endif %}</button><a class="button button-quiet" href="{% url 'assets:asset_list' %}">Cancel</a></div></form></section>
+{% endblock %}

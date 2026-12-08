@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Electricity and monitoring guide{% endblock %}
+{% block content %}
+<section class="page-hero"><span class="eyebrow">ELECTRICITY FIELD GUIDE</span><h1>Know what your<br><em>measurements mean.</em></h1><p>VoltWise captures the core electrical signals used to understand consumption and power quality.</p></section>
+<div class="guide-list"><article><span>01</span><div><h2>Energy consumption · kWh</h2><p>Kilowatt-hours quantify energy used over time. Compare readings across sites and reporting periods to identify changes in demand.</p></div></article><article><span>02</span><div><h2>Voltage · V</h2><p>Voltage is the electrical potential difference. VoltWise flags readings outside its default 207–253 V review band.</p></div></article><article><span>03</span><div><h2>Current · A</h2><p>Current describes the rate of electric charge flow. Monitoring current alongside voltage helps teams understand equipment load.</p></div></article><article><span>04</span><div><h2>Power factor</h2><p>Power factor is the ratio of real power to apparent power. Low values can indicate inefficient use of electrical capacity; VoltWise flags readings below 0.85.</p></div></article></div>
+<div class="notice notice-info"><b>Operational note:</b> The default voltage and power-factor thresholds are configurable business rules for demonstration and monitoring workflows. They are not a substitute for local electrical codes or qualified engineering assessment.</div>
+{% endblock %}

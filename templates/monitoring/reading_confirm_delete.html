@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Delete meter reading{% endblock %}
+{% block content %}
+<section class="confirm-card"><span class="confirm-icon">!</span><span class="eyebrow">PERMANENT ACTION</span><h1>Delete this meter reading?</h1><p>The measurement for <b>{{ object.asset.name }}</b> at {{ object.recorded_at|date:'d M Y, H:i' }} will be deleted, along with any alert generated from it.</p><form method="post">{% csrf_token %}<div class="form-actions"><button class="button button-danger" type="submit">Delete reading</button><a class="button button-quiet" href="{% url 'monitoring:reading_detail' object.pk %}">Cancel</a></div></form></section>
+{% endblock %}

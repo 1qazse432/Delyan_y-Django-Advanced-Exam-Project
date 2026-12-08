@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Electricity intelligence{% endblock %}
+{% block content %}
+<section class="hero hero-home">
+  <div class="hero-copy"><span class="eyebrow">ELECTRICITY OPERATIONS, REIMAGINED</span><h1>Make every<br><em>watt</em> work harder.</h1><p class="hero-lead">A unified workspace for energy sites, equipment, meter data, power-quality alerts, maintenance, and billing.</p>
+    <div class="hero-actions">{% if user.is_authenticated %}<a class="button" href="{% url 'core:dashboard' %}">Open dashboard <span>→</span></a>{% else %}<a class="button" href="{% url 'accounts:register' %}">Get started <span>→</span></a><a class="button button-quiet" href="{% url 'accounts:login' %}">Sign in</a>{% endif %}</div>
+    <div class="hero-proof"><span class="proof-icon">⌁</span><span>Monitor. Understand. Improve.</span><span class="proof-line"></span><span>Built for energy teams</span></div>
+  </div>
+  <div class="hero-art" aria-label="Illustration of electricity flowing through a smart energy network"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core-bolt">ϟ</div><div class="node node-a">GRID<br><b>LIVE</b></div><div class="node node-b">METER<br><b>SYNC</b></div><div class="node node-c">POWER<br><b>QUALITY</b></div><div class="energy-value"><small>ENERGY FLOW</small><strong>↗ 98.4%</strong><span>system efficiency</span></div></div>
+</section>
+<section class="section-block"><div class="section-heading"><div><span class="eyebrow">ONE CONNECTED VIEW</span><h2>From the meter to the margin.</h2></div><p>Bring operational and financial electricity data together, so teams can find issues early and make informed decisions.</p></div>
+  <div class="feature-grid"><article class="feature-card"><span class="feature-icon">⌂</span><h3>Site & asset control</h3><p>Organize facilities, equipment, tags, teams, and access in one structured inventory.</p><a href="{% url 'core:about' %}">Explore the platform →</a></article><article class="feature-card"><span class="feature-icon">ϟ</span><h3>Live energy insight</h3><p>Capture meter readings and surface abnormal voltage or power-factor conditions.</p><a href="{% url 'core:guide' %}">Understand monitoring →</a></article><article class="feature-card"><span class="feature-icon">▤</span><h3>Operational follow-through</h3><p>Connect alerts to maintenance tickets and track tariffs, consumption, and invoices.</p><a href="{% url 'core:about' %}">See capabilities →</a></article></div>
+</section>
+<section class="cta-panel"><div><span class="eyebrow">BETTER ENERGY MANAGEMENT STARTS HERE</span><h2>Turn electricity data into action.</h2><p>Build a clearer picture of your energy operations with VoltWise.</p></div>{% if user.is_authenticated %}<a class="button button-light" href="{% url 'core:dashboard' %}">Go to workspace →</a>{% else %}<a class="button button-light" href="{% url 'accounts:register' %}">Create your account →</a>{% endif %}</section>
+{% endblock %}

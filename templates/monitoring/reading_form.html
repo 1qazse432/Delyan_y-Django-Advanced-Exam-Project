@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Edit reading{% else %}Record meter reading{% endif %}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">MONITORING / METER INPUT</span><h1>{% if object %}Edit meter reading{% else %}Record a meter reading{% endif %}</h1><p>Enter the timestamp and measured electrical values.</p></div></div>
+<div class="notice notice-info">New readings are automatically evaluated for out-of-band voltage and low power factor. Any threshold alert will appear in the monitoring workspace.</div>
+<section class="form-card narrow-card"><form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' with form=form %}<div class="form-actions"><button class="button" type="submit">Save reading</button><a class="button button-quiet" href="{% url 'monitoring:reading_list' %}">Cancel</a></div></form></section>
+{% endblock %}

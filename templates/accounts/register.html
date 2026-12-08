@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="auth-layout"><div class="auth-aside"><span class="eyebrow">JOIN VOLTWISE</span><h1>A smarter view of your electricity operations.</h1><p>Create a secure workspace account to manage sites, meter readings, maintenance, and energy costs.</p><div class="auth-aside-note">ϟ &nbsp; Measure clearly. Operate confidently.</div></div><section class="form-card auth-card"><span class="eyebrow">ACCOUNT REGISTRATION</span><h2>Create your account</h2><p class="muted-copy">All fields marked required must be completed.</p><form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' with form=form %}<button class="button button-full" type="submit">Create account <span>→</span></button></form><p class="form-footnote">Already registered? <a href="{% url 'accounts:login' %}">Sign in</a></p></section></div>
+{% endblock %}

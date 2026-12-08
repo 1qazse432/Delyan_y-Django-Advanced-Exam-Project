@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Delete {{ object.name }}{% endblock %}
+{% block content %}
+<section class="confirm-card"><span class="confirm-icon">!</span><span class="eyebrow">PERMANENT ACTION</span><h1>Delete this energy site?</h1><p>You are about to delete <b>{{ object.name }}</b>. Its registered assets, meter readings, alerts, and maintenance tickets will also be removed. This action cannot be undone.</p><form method="post">{% csrf_token %}<div class="form-actions"><button class="button button-danger" type="submit">Delete site permanently</button><a class="button button-quiet" href="{% url 'assets:site_detail' object.slug %}">Keep site</a></div></form></section>
+{% endblock %}

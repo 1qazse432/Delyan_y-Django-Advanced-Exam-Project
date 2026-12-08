@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% load energy_tags %}
+{% block title %}Power-quality alerts{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">MONITORING / EXCEPTIONS</span><h1>Power-quality alerts</h1><p>Automated alerts raised from meter readings that need attention.</p></div><a class="button button-quiet" href="{% url 'monitoring:reading_list' %}">View readings</a></div>
+<form class="filter-bar" method="get"><div class="filter-field">{{ filter_form.severity.label_tag }}{{ filter_form.severity }}</div><div class="filter-field">{{ filter_form.acknowledged.label_tag }}{{ filter_form.acknowledged }}</div><button class="button button-small" type="submit">Apply filters</button><a class="button button-quiet button-small" href="{% url 'monitoring:alert_list' %}">Reset</a></form>
+<div class="alert-list">{% for alert in alerts %}<a class="alert-card" href="{% url 'monitoring:alert_detail' alert.pk %}"><span class="alert-indicator alert-{{ alert.severity }}"></span><div class="alert-card-main"><div class="alert-card-top"><b>{{ alert.title }}</b><span class="status-pill status-{{ alert.severity|status_class }}">{{ alert.get_severity_display }}</span></div><p>{{ alert.description }}</p><small>{{ alert.asset.name }} · {{ alert.asset.site.name }} · {{ alert.created_at|date:'d M Y, H:i' }}</small></div><span class="ack-state">{{ alert.is_acknowledged|yesno:'Acknowledged,Needs attention' }}</span><span class="row-arrow">→</span></a>{% empty %}<div class="empty-state"><span class="empty-symbol">✓</span><h3>No matching alerts</h3><p>There are no alerts for the selected filters.</p></div>{% endfor %}</div>
+{% include 'partials/pagination.html' %}
+{% endblock %}

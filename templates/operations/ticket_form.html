@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Update maintenance ticket{% else %}Create maintenance ticket{% endif %}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">OPERATIONS / WORK MANAGEMENT</span><h1>{% if object %}Update maintenance ticket{% else %}Report an equipment issue{% endif %}</h1><p>Capture the problem and coordinate the next operational action.</p></div></div>
+<section class="form-card narrow-card"><form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' with form=form %}<div class="form-actions"><button class="button" type="submit">{% if object %}Save ticket{% else %}Submit ticket{% endif %}</button><a class="button button-quiet" href="{% url 'operations:ticket_list' %}">Cancel</a></div></form></section>
+{% endblock %}

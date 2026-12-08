@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Create asset tag{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">CLASSIFICATION / NEW TAG</span><h1>Create an asset tag</h1><p>Choose a short label and consistent visual identifier.</p></div></div>
+<section class="form-card narrow-card"><form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' with form=form %}<div class="form-actions"><button class="button" type="submit">Save tag</button><a class="button button-quiet" href="{% url 'assets:tag_list' %}">Cancel</a></div></form></section>
+{% endblock %}

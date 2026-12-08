@@ -1,0 +1,56 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VoltWise electricity operations and energy monitoring portal">
+  <title>{% block title %}{{ site_name }}{% endblock %} · Energy intelligence</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'core:home' %}" aria-label="VoltWise home"><span class="brand-mark">V</span><span>Volt<span class="brand-light">Wise</span><small>POWERING BETTER DECISIONS</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{% url 'core:about' %}">About</a>
+        <a href="{% url 'core:guide' %}">Energy guide</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'core:dashboard' %}">Dashboard</a>
+          <a href="{% url 'assets:site_list' %}">Sites</a>
+          <a href="{% url 'assets:asset_list' %}">Assets</a>
+          <a href="{% url 'monitoring:reading_list' %}">Readings</a>
+          <a href="{% url 'monitoring:alert_list' %}">Alerts</a>
+          <a href="{% url 'billing:invoice_list' %}">Billing</a>
+          <a href="{% url 'operations:ticket_list' %}">Maintenance</a>
+          <a href="{% url 'assets:tag_list' %}">Tags</a>
+          <a href="/api/v1/readings/">API</a>
+          {% if user.is_staff %}<a href="/admin/">Admin</a>{% endif %}
+          <a class="nav-user" href="{% url 'accounts:profile' %}">{{ user.get_short_name|default:user.username }}</a>
+          <form class="logout-form" method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="nav-logout" type="submit">Sign out</button></form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}">Sign in</a>
+          <a class="button button-small" href="{% url 'accounts:register' %}">Create account</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  {% if user.is_authenticated %}
+  <div class="workspace-strip"><div class="container"><span class="status-dot"></span> Secure workspace <span class="strip-divider">/</span> {{ user.get_full_name|default:user.username }}{% if user.role %}<span class="role-chip">{{ user.get_role_display }}</span>{% endif %}</div></div>
+  {% endif %}
+  <main id="main-content" class="container page-main">
+    {% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<div class="message message-{{ message.tags|default:'info' }}"><span>{{ message }}</span><button type="button" class="message-close" aria-label="Dismiss message" onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><a class="footer-brand" href="{% url 'core:home' %}">VoltWise</a><p>Measure clearly. Operate efficiently. Power responsibly.</p></div>
+      <div class="footer-links"><a href="{% url 'core:about' %}">About</a><a href="{% url 'core:guide' %}">Energy guide</a>{% if user.is_authenticated %}<a href="{% url 'core:dashboard' %}">Workspace</a><a href="{% url 'accounts:profile' %}">Profile</a>{% else %}<a href="{% url 'accounts:login' %}">Sign in</a>{% endif %}</div>
+      <small>© {% now "Y" %} VoltWise · Electricity intelligence portal</small>
+    </div>
+  </footer>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

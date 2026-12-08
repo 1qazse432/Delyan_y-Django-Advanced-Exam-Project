@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Add site member{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ACCESS CONTROL / {{ site.name|default:'SITE' }}</span><h1>Add a site member</h1><p>Grant an existing VoltWise user access to this energy site.</p></div></div>
+<section class="form-card narrow-card"><form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' with form=form %}<div class="form-actions"><button class="button" type="submit">Grant access</button><a class="button button-quiet" href="{% url 'assets:site_list' %}">Cancel</a></div></form></section>
+{% endblock %}

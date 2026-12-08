@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Add energy tariff{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">BILLING / RATE MANAGEMENT</span><h1>Add an energy tariff</h1><p>Define a site-specific rate and its effective period.</p></div></div>
+<section class="form-card narrow-card"><form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' with form=form %}<div class="form-actions"><button class="button" type="submit">Save tariff</button><a class="button button-quiet" href="{% url 'billing:tariff_list' %}">Cancel</a></div></form></section>
+{% endblock %}

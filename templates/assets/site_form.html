@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Edit site{% else %}Add energy site{% endif %}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ASSET MANAGEMENT / SITE SETUP</span><h1>{% if object %}Edit energy site{% else %}Register an energy site{% endif %}</h1><p>Define the facility and its installed electrical capacity.</p></div><a class="button button-quiet" href="{% if object %}{% url 'assets:site_detail' object.slug %}{% else %}{% url 'assets:site_list' %}{% endif %}">Cancel</a></div>
+<section class="form-card narrow-card"><form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' with form=form %}<div class="form-actions"><button class="button" type="submit">{% if object %}Save changes{% else %}Create site{% endif %}</button><a class="button button-quiet" href="{% url 'assets:site_list' %}">Cancel</a></div></form></section>
+{% endblock %}
